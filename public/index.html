@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0d">
+<meta name="description" content="ORPHAN KNOWLEDGE — global knowledge, community and invite-code chat.">
+<title>ORPHAN KNOWLEDGE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">OK</span><span>ORPHAN <b>KNOWLEDGE</b></span></a>
+  <div class="top-status"><i></i><span id="connection">CONNECTING</span></div>
+  <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button><button class="avatar tiny" id="topAvatar">?</button></div>
+</header>
+<main id="authView" class="auth-shell">
+  <section class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> GLOBAL KNOWLEDGE NETWORK</div>
+    <h1>Knowledge has<br><em>no borders.</em></h1>
+    <p>Discover ideas. Share what you know. Find your people. Meet through a code, not an IP address.</p>
+    <div class="hero-points"><span>01 / DISCOVER</span><span>02 / CONNECT</span><span>03 / CONTRIBUTE</span></div>
+  </section>
+  <section class="auth-card">
+    <div class="auth-tabs"><button class="active" data-auth="login">Sign in</button><button data-auth="signup">Create account</button></div>
+    <form id="loginForm" class="auth-form">
+      <label>USERNAME OR EMAIL<input name="identity" autocomplete="username" required placeholder="Your account identifier"></label>
+      <label>PASSWORD<input name="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+      <button class="primary wide">Enter the network <span>↗</span></button>
+      <p class="form-note">One active device per account. Signing in elsewhere ends the previous session.</p>
+    </form>
+    <form id="signupForm" class="auth-form hidden">
+      <label>USERNAME<input name="username" minlength="3" maxlength="24" required placeholder="letters, numbers, underscore"></label>
+      <label>DISPLAY NAME<input name="displayName" maxlength="60" required placeholder="How people see you"></label>
+      <label>EMAIL<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>PASSWORD<input name="password" type="password" minlength="10" required placeholder="At least 10 characters"></label>
+      <button class="primary wide">Create your identity <span>↗</span></button>
+      <p class="form-note">Use a valid email you control. Password recovery and email changes require ownership verification.</p>
+    </form>
+    <div id="authMessage" class="message-line" role="status"></div>
+  </section>
+</main>
+
+<div id="appView" class="app-shell hidden">
+  <aside class="sidebar">
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav-item active" data-page="feed"><span>⌂</span> Home feed</button>
+    <button class="nav-item" data-page="explore"><span>⌕</span> Discover people</button>
+    <button class="nav-item" data-page="knowledge"><span>◈</span> Knowledge library</button>
+    <button class="nav-item" data-page="meet"><span>◎</span> Meet Chat</button>
+    <div class="side-divider"></div>
+    <div class="side-label">YOUR ACCOUNT</div>
+    <button class="nav-item" data-page="profile"><span>◉</span> My profile</button>
+    <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+    <div class="sidebar-bottom"><div class="mini-user"><div class="avatar" id="sideAvatar">?</div><div><b id="sideName">Account</b><small id="sideHandle">@username</small></div></div><button id="logoutBtn" class="logout">Sign out ↗</button></div>
+  </aside>
+  <section class="content">
+    <div class="page-head"><div><div class="eyebrow" id="pageEyebrow">PUBLIC NETWORK</div><h2 id="pageTitle">Home feed</h2></div><div class="page-tools"><span class="live-pill"><i></i> LIVE NETWORK</span></div></div>
+    <section id="feedPage" class="page">
+      <div class="composer panel">
+        <div class="composer-top"><div class="avatar" id="composerAvatar">?</div><textarea id="postBody" maxlength="100000" placeholder="Share knowledge, a question, a discovery, or an idea…"></textarea></div>
+        <div class="composer-bottom"><span id="charCount">0 / 100,000</span><div class="compose-actions"><select id="postVisibility" aria-label="Post visibility"><option value="public">Public</option><option value="private">Only me</option></select><button class="primary" id="publishBtn">Publish ↗</button></div></div>
+      </div>
+      <div class="feed-toolbar"><span>RECENT CONTRIBUTIONS</span><button id="refreshFeed">↻ Refresh</button></div>
+      <div id="feedList" class="feed-list"><div class="empty">Sign in to load the network feed.</div></div>
+    </section>
+    <section id="explorePage" class="page hidden">
+      <div class="panel search-panel"><label>FIND PEOPLE ACROSS THE NETWORK</label><div class="search-row"><input id="userSearch" placeholder="Search username or display name…"><button class="primary" id="searchBtn">Search</button></div><p class="muted">Searches the shared server directory, not just this browser or Wi-Fi network.</p></div><div id="userResults" class="results-list"></div>
+    </section>
+    <section id="knowledgePage" class="page hidden">
+      <div class="knowledge-intro panel"><div class="eyebrow">REFERENCE & RESEARCH</div><h3>Explore the world's ideas.</h3><p>Build a searchable library of articles, original research, historical texts, Latin terminology, logic, philosophy, science, and community knowledge.</p><div class="search-row"><input id="knowledgeQuery" placeholder="Search a topic, term, author, or reference…"><button class="primary" id="knowledgeSearch">Search web ↗</button></div><p class="muted">This starter does not scrape or republish protected sources. Search results open external sources; add a licensed search provider or your own indexed corpus for integrated results.</p></div>
+      <div class="knowledge-grid"><article class="knowledge-tile"><span>01 / CLASSICAL TEXTS</span><h4>Latin & terminology</h4><p>Plan a searchable lexicon with morphology, definitions, and source citations.</p></article><article class="knowledge-tile"><span>02 / OPEN KNOWLEDGE</span><h4>Encyclopedia</h4><p>Research topics with references, revision history, and attribution.</p></article><article class="knowledge-tile"><span>03 / COMMUNITY</span><h4>Shared discoveries</h4><p>Connect research notes and discussions to public posts.</p></article></div>
+    </section>
+    <section id="meetPage" class="page hidden">
+      <div class="meet-grid">
+        <div class="panel meet-create"><div class="eyebrow">INVITATION-BASED CONNECTION</div><h3>Meet beyond your network.</h3><p class="muted">Create a room or enter a code. Participants do not need to exchange IP addresses or ports.</p><label>ROOM NAME<input id="roomTitle" placeholder="Open conversation" maxlength="80"></label><button class="primary wide" id="createRoom">Create invitation code ↗</button><div class="or-line">OR JOIN A ROOM</div><label>INVITATION CODE<input id="roomCode" placeholder="Enter room code" autocomplete="off"></label><button class="secondary wide" id="joinRoom">Join room</button><div id="roomNotice" class="message-line"></div></div>
+        <div class="panel chat-panel"><div class="chat-head"><div><div class="eyebrow">ROOM CONVERSATION</div><b id="chatTitle">No room selected</b></div><span class="live-pill"><i></i> REALTIME</span></div><div id="chatMessages" class="chat-messages"><div class="empty">Create a room or join with an invitation code.</div></div><form id="chatForm" class="chat-compose"><input id="chatInput" placeholder="Write a message…" maxlength="5000" disabled><button class="primary" disabled id="sendChat">Send ↗</button></form><div class="room-code-line" id="activeCode"></div></div>
+      </div>
+    </section>
+    <section id="profilePage" class="page hidden">
+      <div class="panel profile-panel"><div class="profile-cover"></div><div class="profile-main"><div class="avatar large" id="profileAvatar">?</div><div><h3 id="profileName">Your profile</h3><p id="profileHandle" class="muted">@username</p></div></div><form id="profileForm" class="profile-form"><label>DISPLAY NAME<input name="displayName" maxlength="60" required></label><label>ABOUT YOU<textarea name="bio" maxlength="500" placeholder="Share what you are interested in…"></textarea></label><button class="primary">Save profile</button></form></div>
+    </section>
+    <section id="settingsPage" class="page hidden">
+      <div class="panel settings-panel"><div class="eyebrow">ACCOUNT & DEVICE SECURITY</div><h3>Security settings</h3><div class="setting-row"><div><b>Single active device</b><p class="muted">A new login replaces the previous account session.</p></div><span class="setting-state">ENFORCED</span></div><div class="setting-row"><div><b>Secure session cookie</b><p class="muted">HttpOnly and SameSite cookie settings; HTTPS required in production.</p></div><span class="setting-state">SERVER</span></div><div class="setting-row"><div><b>Password recovery</b><p class="muted">Email verification delivery is not configured in this starter. Configure SMTP before enabling reset links.</p></div><span class="setting-state warn">CONFIGURE</span></div><div class="setting-row"><div><b>End-to-end encryption</b><p class="muted">Not yet enabled. Do not treat ordinary server-stored messages as E2E encrypted.</p></div><span class="setting-state warn">NOT ENABLED</span></div><div class="setting-row"><div><b>Data export and account deletion</b><p class="muted">Add verified export/deletion workflows before public launch.</p></div><span class="setting-state warn">NEXT PHASE</span></div></div>
+    </section>
+  </section>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
